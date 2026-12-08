@@ -1,10 +1,10 @@
 import React from 'react';
-import SimuladorCajas from './components/SimuladorCajas';
+import ProyectoBravo from './components/ProyectoBravo';
 
 function App() {
   return (
     <div className="App">
-      <SimuladorCajas />
+      <ProyectoBravo />
     </div>
   );
 }

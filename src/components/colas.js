@@ -71,3 +71,11 @@ export function elegirRecomendada({ mejor, primeraQueCumple }) {
   if (primeraQueCumple) return { escenario: primeraQueCumple, motivo: 'solo-meta' };
   return { escenario: mejor, motivo: 'solo-minimo' };
 }
+
+// Una fila por caja: los clientes se reparten en partes iguales entre las k cajas
+// y cada caja funciona como un M/M/1 con λ ÷ k. Lq se da como suma de todas las filas.
+export function filaPorCaja(lambda, mu, k) {
+  const ind = indicadores(lambda / k, mu, 1);
+  if (!ind.estable) return { k, estable: false, rho: ind.rho };
+  return { k, estable: true, rho: ind.rho, lqPorFila: ind.lq, lq: ind.lq * k, wq: ind.wq };
+}
